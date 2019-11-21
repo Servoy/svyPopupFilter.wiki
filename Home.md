@@ -8,6 +8,10 @@
 * [Free Search](#free-searcn)
   - [Free Search Usage](#free-search-usage)
   - [Free Search Custom Configuration](#free-search-custom-configuration)
+* [Persist Toolbar State](#persist-toolbar-state)
+* [Events](#events)
+* [Custom Templates](#custom-templates)
+* [Custom Filters](#custom-filters)
 
 The svyPopupFilter module provides UX patterns for table filters and other generic filter lookups.
 It can be used in combination with the latest NG Data Grid component providing built-in filter capabilities.
@@ -122,3 +126,18 @@ Is also possible to customize the behavior of any searchProvider tied to a grid 
 	var column = elements.table.getColumn(3);
         toolbarFilter.getSearchProvider(column).setImpliedSearch(false);
 ```
+# Persist Toolbar State
+
+# Events
+
+As developer you can react to toolbar filter events 
+
+### onFilterApplyEvent
+
+This event is triggered any time a filter is applied
+
+### onSearchCommand
+
+# Custom Templates
+
+# Custom Filters

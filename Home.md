@@ -222,3 +222,41 @@ scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPE
 ```
 
 # Custom Filters
+
+For some specific columns you may want to use a custom filter instead of the pre-defined filter types; you can make sure the toolbar filter will use your custom filter in such scenario by returning a custom filter of your own in the onFilterCreate event.
+
+**Example**
+For example you can create a distinct list of country based on your foundset data to be used as multi select filter.
+
+```	
+toolbarFilter.setOnFilterCreate(onToolbarFilterCreate);
+
+/**
+ * @param {CustomType<aggrid-groupingtable.column>} column
+ *
+ * @properties={typeid:24,uuid:"468ED6CB-7CDF-4EE4-905A-EC1EF5030032"}
+ */
+function onToolbarFilterCreate(column) {
+    if (!column || column.dataprovider != 'country') {
+        // return null to use the default filter
+        return null;
+    }
+    
+    //distinct query for the value
+    var qbSelect = databaseManager.createSelect(elements.table.myFoundset.foundset.getDataSource());
+    qbSelect.result.add(qbSelect.getColumn(column.dataprovider), 'displayvalue');
+    qbSelect.result.distinct = true;
+    qbSelect.sort.add(qbSelect.getColumn(column.dataprovider).asc);
+    
+    //create lookup and set form provider
+    var viewFsLookup = scopes.svyLookup.createQueryLookup(qbSelect, foundset.view_name + '_' + column.dataprovider);
+    viewFsLookup.setLookupFormProvider(forms.svySelectPopupFilter);
+    
+    //set proper header title for field
+    var lookupField = viewFsLookup.getField(0);
+    lookupField.setTitleText(column.headerTitle ? column.headerTitle : column.dataprovider);
+    
+    //create default select filter with that lookup
+    return scopes.svyPopupFilter.createSelectFilter('displayvalue', viewFsLookup);
+}
+```

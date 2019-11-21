@@ -147,7 +147,7 @@ The toolbar state can be persisted into a serializable JSON object and can be re
 
 # Events
 
-As developer you can react to toolbar filter events 
+You can subscribe to the following toolbar object events:
 
 ### onFilterApplyEvent
 

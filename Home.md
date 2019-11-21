@@ -1,10 +1,18 @@
 ## Overview
 
+**Table of Contents**
+
+* [Quick Start](#quick-start)
+  - [Grid Setup](#grid-setup)
+  - [Init Toolbar Object](#init-toolbar-object)
+* [Free Search](#free-searcn)
+  - [Free Search Usage](#free-search-usage)
+  - [Free Search Custom Configuration](#free-search-custom-configuration)
+
 The svyPopupFilter module provides UX patterns for table filters and other generic filter lookups.
 It can be used in combination with the latest NG Data Grid component providing built-in filter capabilities.
 
 This module provides out-of-the-box poup filters and a toolbar implementation, but is also extensible to allow for other UI types and UX patterns.
-
 
 ## Example
 
@@ -64,7 +72,7 @@ function onActionSearch(event) {
 }
 ```
 
-## Free Search
+# Free Search
 
 As described in the [Quick Start](#quick-start), the filter toolbar can be combined with a free input search.
 The free search will run against all visible columns of the grid having a dataprovider or a related dataprovider.

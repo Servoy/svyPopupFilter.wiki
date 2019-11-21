@@ -10,6 +10,7 @@
   - [Free Search Custom Configuration](#free-search-custom-configuration)
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Events](#events)
+* [Custom Search](#custom-search)
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
 

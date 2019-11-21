@@ -10,7 +10,7 @@ This module provides out-of-the-box poup filters and a toolbar implementation, b
 
 ![Example Toolbar Filter](https://content.screencast.com/users/paronne/folders/Jing/media/87d054f0-f8c2-4c6c-a022-4ef820cb909d/2019-11-21_1137.png)
 
-## Quick Start
+# Quick Start
 
 It takes just a few components and few lines of code to configure a robust toolbar filter for an NG Grid table.
 You should add into your form the following elements:
@@ -62,4 +62,55 @@ function onActionSearch(event) {
 	toolbarFilter.setSearchText(searchText);
 	toolbarFilter.search();
 }
+```
+
+## Free Search
+
+As described in the [Quick Start](#quick-start), the filter toolbar can be combined with a free input search.
+The free search will run against all visible columns of the grid having a dataprovider or a related dataprovider.
+The free search is based on the Servoy's [svySearch](https://github.com/Servoy/svySearch/wiki); 
+
+**Example**
+```
+john -smith   // matches "John Doe" and "Suxy Johnson" but not "John Smith"
++john         // matches "John Doe", but not "Suzy Johnson"
+freight:>100  // matches any freight greater than $100
+freight:>=100 // matches any freight greater or equal to $100
+order-date:<01-01-1997  // matches any date less than 01-01-1997
+order-date:<=01-01-1997  // matches any date less than or equal to 01-01-1997
+order-date:01-01-1997...12-31-1997  // matches any date during the year of 1997
+```
+
+### Free Search Usage
+
+The toolbar filter object will create a simple search using as search providers the dataproviders of the visible columns (by design) in the grid component. 
+The [alias](https://github.com/Servoy/svySearch/wiki#aliases) will be based on the headerTitle, if any, otherwise is defaulted to the dataprovider name; white spaces will be removed from the alias name.
+**Example**: a column with headerTitle "Order Date" will have alias "orderdate"
+
+All columns (except for dataprovider of type Date) are defaulted to impliedsearch = true; for columns with a valuelist  [substitutions](https://github.com/Servoy/svySearch/wiki#substitutions) are generated based on the valuelist displaValue/realValue (except for valuelist based on related tables or global methods).
+
+```
+        // run a free search across all columns
+	toolbarFilter.setSearchText(searchText);
+	toolbarFilter.search();
+```
+
+### Free Search Custom Configuration
+
+The toolbar filter offers programmable API allowing customization of the Free Search behavior; for instance is possible to configure the dateFormat to be used in search or add new search providers which are not available in the grid design
+
+```
+	var simpleSearch = toolbarFilter.getSimpleSearch();
+	// set date format to be used in free search
+	simpleSearch.setDateFormat("dd/MM/yyyy");
+	// add a search provider not available in grid
+	simpleSearch.addSearchProvider("orders_to_customers.customerid", "customerid", false);
+```
+
+Is also possible to customize the behavior of any searchProvider tied to a grid column
+
+```
+	// change column 3 to explicit search
+	var column = elements.table.getColumn(3);
+        toolbarFilter.getSearchProvider(column).setImpliedSearch(false);
 ```

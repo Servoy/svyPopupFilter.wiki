@@ -21,6 +21,14 @@ You should add into your form the following elements:
 
 ![Form Setup](https://content.screencast.com/users/paronne/folders/Jing/media/3ed5a624-4261-4617-8d34-629cbcb02ae5/2019-11-21_1147.png)
 
+### Grid Setup
+
+The available filters in toolbar depends on the configuration of the columns in the Data Grid. Every visible column in grid having a dataprovider and the property _filterType_ set to TEXT, DATE or NUMBER will be available in the filters toolbar. Each filterType will have it's specific UX. If the column has filterType=TEXT and has also a valuelist property, it's filter will a Multi Select list.
+
+Note: the column dataprovider must be an existing column in the datasource or in a related datasource. Cannot be a calculation or an aggregation.
+
+![Grid Column Setup](https://content.screencast.com/users/paronne/folders/Jing/media/41d4067a-db44-4007-ae3a-3b6f928fd0bc/2019-11-21_1229.png)
+
 ### Init Toolbar
 
 ```

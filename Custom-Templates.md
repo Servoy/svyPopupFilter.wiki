@@ -1,0 +1,1 @@
+How to create custom templates for the toolbar filter

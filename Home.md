@@ -208,7 +208,7 @@ function onSearchCommand(query, fs) {
 # Custom Templates
 
 The toolbar filter offers a default UI template (Form Renderer) for each filter type (TEXT, NUMBER, DATE, SELECT); you can implement your custom UI template and you can configure the toolbar filter to use your own template.
-See the section [Custom Templates](https://github.com/Servoy/svyPopupFilter/wiki/Custom_Templates) to learn how to create custom templates for the toolbar filter.
+See the section [Custom Templates](https://github.com/Servoy/svyPopupFilter/wiki/Custom-Templates) to learn how to create custom templates for the toolbar filter.
 
 ```
 // TEXT filterType

@@ -29,7 +29,12 @@ Note: the column dataprovider must be an existing column in the datasource or in
 
 ![Grid Column Setup](https://content.screencast.com/users/paronne/folders/Jing/media/41d4067a-db44-4007-ae3a-3b6f928fd0bc/2019-11-21_1229.png)
 
-### Init Toolbar
+### Init Toolbar Object
+
+Finally write few lines of code to init the toolbar filter.
+Create a form variable to hold the toolbarFilter object; init the toolbarFilter object at the onLoad of your form;
+show the filter picker from any event of your convenience to let the user activate any filter; propagate the click event from the List Component used to render the active filter to the toolbarFilter object to let it do it's magic.
+Optionally combine the toolbar filter with a free input search.
 
 ```
 // Create a form variable to hold the toolbarFilter object
@@ -49,7 +54,7 @@ function onActionPickFilter(event) {
 // action to show a specific filter popup. The onClick event of the ListComponent
 function onListComponentClick(entry, index, dataTarget, event) {
         // propagate the onClick event into the toolbarFilter object to show the filter popup
-	toolbarFilter.onClick(entry,index,dataTarget,event);
+	toolbarFilter.onClick(entry, index, dataTarget, event);
 }
 
 // combine the toolbar filter with a free searchbox

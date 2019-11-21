@@ -34,7 +34,7 @@ function onLoad(event) {
 }
 
 // action to show the filter picker; trigger it from any UI element of your choice (.e.g filter icon)
-function onActionShowFilter(event) {
+function onActionPickFilter(event) {
 	toolbarFilter.showPopupFilterPicker(elements[event.getElementName()])
 }
 

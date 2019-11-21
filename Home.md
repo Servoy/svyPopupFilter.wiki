@@ -128,6 +128,23 @@ Is also possible to customize the behavior of any searchProvider tied to a grid 
 ```
 # Persist Toolbar State
 
+A common feature request is to store the active filters per user. 
+The toolbar state can be persisted into a serializable JSON object and can be restored any moment using the toolbar object API.
+
+```
+	// persist the filter state
+	var filtersState = toolbarFilter.getToolbarFiltersState();
+	var key = controller.getName() + "." + elements.table.getName();
+	application.setUserProperty(key, JSON.stringify(filtersState));
+
+
+	// restore the filter state
+	var filtersState = application.getUserProperty(key)
+	// get the filter state as a JSON
+	var key = controller.getName() + "." + elements.table.getName();
+	toolbarFilter.restoreToolbarFiltersState(JSON.parse(filterState));
+```
+
 # Events
 
 As developer you can react to toolbar filter events 

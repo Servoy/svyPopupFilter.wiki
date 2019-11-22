@@ -28,7 +28,7 @@ This module provides out-of-the-box poup filters and a toolbar implementation, b
 It takes just a few components and few lines of code to configure a robust toolbar filter for an NG Grid table.
 You should add into your form the following elements:
 * A Data Grid component from the NG Grids Package; The filter toolbar will rely on the columns configuration of the grid.
-* A List Component from the Custom Render Components Package; Will be used by the filter toolbar to render the active filters.
+* A Custom List component from the Custom Render Components Package; Will be used by the filter toolbar to render the active filters.
 * A clickable element used to show the filters picker when clicked (e.g. a clickable icon)
 * (Optional) a textbox to enhance the toolbar filter with a free search.
 
@@ -46,7 +46,7 @@ Note: the column dataprovider must be an existing column in the datasource or in
 
 Finally write few lines of code to init the toolbar filter.
 Create a form variable to hold the toolbarFilter object; init the toolbarFilter object at the onLoad of your form;
-show the filter picker from any event of your convenience to let the user activate any filter; propagate the click event from the List Component used to render the active filter to the toolbarFilter object to let it do it's magic.
+show the filter picker from any event of your convenience to let the user activate any filter; propagate the click event from the Custom List component used to render the active filter to the toolbarFilter object to let it do it's magic.
 Optionally combine the toolbar filter with a free input search.
 
 ```

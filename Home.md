@@ -51,12 +51,12 @@ Optionally combine the toolbar filter with a free input search.
 
 ```
 // Create a form variable to hold the toolbarFilter object
-/** @type {scopes.svyToolbarFilter.ListComponentFilterRender} */
+/** @type {scopes.svyToolbarFilter.ListComponentFilterRenderer} */
 var toolbarFilter;
 
 // init the toolbarFilter object at the onLoad
 function onLoad(event) {
-	toolbarFilter = new scopes.svyToolbarFilter.ListComponentFilterRenderer(elements.listcomponent, elements.table);
+	toolbarFilter = scopes.svyToolbarFilter.createFilterToolbar(elements.filterToolbar, elements.table);
 }
 
 // action to show the filter picker; trigger it from any UI element of your choice (.e.g filter icon)

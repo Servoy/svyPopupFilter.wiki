@@ -56,7 +56,7 @@ var toolbarFilter;
 
 // init the toolbarFilter object at the onLoad
 function onLoad(event) {
-	toolbarFilter = scopes.svyToolbarFilter.createFilterToolbar(elements.filterToolbar, elements.table);
+	toolbarFilter = scopes.svyToolbarFilter.createFilterToolbar(elements.customlist, elements.table);
 }
 
 // action to show the filter picker; trigger it from any UI element of your choice (.e.g filter icon)

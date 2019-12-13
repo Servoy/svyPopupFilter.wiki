@@ -51,7 +51,9 @@ Optionally combine the toolbar filter with a free input search.
 
 ```
 // Create a form variable to hold the toolbarFilter object
-/** @type {scopes.svyToolbarFilter.ListComponentFilterRenderer} */
+/** 
+ * @type {scopes.svyToolbarFilter.ListComponentFilterRenderer}
+ */
 var toolbarFilter;
 
 // init the toolbarFilter object at the onLoad

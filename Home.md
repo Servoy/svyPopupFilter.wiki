@@ -28,7 +28,7 @@ This module provides out-of-the-box poup filters and a toolbar implementation, b
 It takes just a few components and few lines of code to configure a robust toolbar filter for an NG Grid table.
 You should add into your form the following elements:
 * A Data Grid component from the NG Grids Package; The filter toolbar will rely on the columns configuration of the grid.
-* A Custom List component from the Custom Render Components Package; Will be used by the filter toolbar to render the active filters.
+* A Custom List component from the Advanced Renderers Components Package; Will be used by the filter toolbar to render the active filters.
 * A clickable element used to show the filters picker when clicked (e.g. a clickable icon)
 * (Optional) a textbox to enhance the toolbar filter with a free search.
 

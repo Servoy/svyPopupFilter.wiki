@@ -252,7 +252,7 @@ function onToolbarFilterCreate(column) {
     
     //create lookup and set form provider
     var viewFsLookup = scopes.svyLookup.createQueryLookup(qbSelect, foundset.view_name + '_' + column.dataprovider);
-    viewFsLookup.setLookupFormProvider(forms.svySelectPopupFilter);
+    viewFsLookup.setLookupForm(forms.svySelectPopupFilter);
     
     //set proper header title for field
     var lookupField = viewFsLookup.getField(0);

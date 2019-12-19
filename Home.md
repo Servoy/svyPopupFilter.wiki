@@ -63,6 +63,7 @@ function onLoad(event) {
 
 // action to show the filter picker; trigger it from any UI element of your choice (.e.g filter icon)
 function onActionPickFilter(event) {
+	// make sure the element's name property is set to show the popup just next to it
 	toolbarFilter.showPopupFilterPicker(elements[event.getElementName()])
 }
 

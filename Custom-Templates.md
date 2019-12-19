@@ -50,6 +50,7 @@ Now you can translate or re-label buttons (as shown in the example), change the 
 When creating your own filter for any of the for form types used by the toolbar (see `scopes.svyToolbarFilter.FILTER_TYPES` for the possible filter types), you either start inheriting from **AbstractPopupFilter** or **AbstractLookupMulti** from svyLookup (for the SELECT filter type). The minimum requirement for a filter to work is that you implement (override) the two methods
 
 `setSelectedFilterValues`: is called when the filter form is shown and receives the currently selected values and updates the UI when needed to reflect that
+
 `getSelectedFilterValues`: is called when the filter form is closed and returns the values the user chose
 
 What needs to be returned depends on the value of the `operator` variable you inherit, which is one of scopes.svyPopupFilter.OPERATOR enum values. The operator can maybe be changed in your UI and should then be set on the operator variable. The values you return via getSelectedFilterValues must also match the operator. When the operator is `EQUALS` for example, you would return one value in the array, for `BETWEEN` two values and for `IS_IN` any number of values.

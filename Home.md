@@ -5,12 +5,17 @@
 * [Quick Start](#quick-start)
   - [Grid Setup](#grid-setup)
   - [Init Toolbar Object](#init-toolbar-object)
-* [Free Search](#free-searcn)
+* [Free Search](#free-search)
   - [Free Search Usage](#free-search-usage)
   - [Free Search Custom Configuration](#free-search-custom-configuration)
 * [Persist Toolbar State](#persist-toolbar-state)
+* [Properties](#properties)
+  - [Auto Apply](#auto-apply)
 * [Events](#events)
+  - [onFilterApplyEvent](#onfilterapplyevent)
+  - [onFilterRemovedEvent](#onfilterremovedevent)
 * [Custom Search](#custom-search)
+  - [onSearchCommand](#onsearchcommand)
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
 
@@ -147,6 +152,26 @@ The toolbar state can be persisted into a serializable JSON object and can be re
 	// get the filter state as a JSON
 	var key = controller.getName() + "." + elements.table.getName();
 	toolbarFilter.restoreToolbarFiltersState(JSON.parse(filterState));
+```
+
+# Properties
+
+You can set the following properties for toolbar object:
+
+### Auto Apply
+
+As default behavior the toolbar filters the data as soon there is a change in the filters, which would happen after a filter popup has been dismissed; however for large tables the query to search data may take some seconds. In such scenario filtering the data at every change may provide a disruptive experience to the user; would be ideal instead to let the user control when it's time to apply the filter; you can therefore change the default behavior of the toolbar by setting the autoApplyFilters to false and create your own button the user can click to filter data with the active filters.
+
+```
+function onLoad(event) {
+	toolbarFilter = scopes.svyToolbarFilter.createFilterToolbar(elements.filterToolbar, elements.table);
+	toolbarFilter.setAutoApplyFilters(false);
+}
+
+function onActionApply(text) {
+	toolbarFilter.search();
+}
+
 ```
 
 # Events

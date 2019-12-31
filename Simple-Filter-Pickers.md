@@ -49,9 +49,6 @@ It takes just a few lines of code to configure and show a stand-alone filter pic
 	// create the popup filter
 	var datePicker = scopes.svyPopupFilter.createDateFilter();
 	
-	// set popup template form
-	datePicker.setRendererForm(forms.customDatePopupFilter);
-	
 	// set selected values
 	datePicker.setValues([foundset.shippeddate, foundset.requireddate]);
 	
@@ -167,3 +164,23 @@ function onSelect(values, operator, filter) {
 	foundset[param.dateToDataProvider] = values[1];
 }
 ```
+
+### Filter Picker Templates
+
+The module provides out-of-the-box implementation templates for the PopUp/Dialog pickers, but is also extensible to allow for other UI types and templates. Every template offers a custom implementation as a Servoy Form extending one of the _Abstract_ forms (depending from the filter type).
+
+The template to be used by filter object can be set with the method _setRendererForm_.
+
+```
+	// create the popup filter
+	var datePicker = scopes.svyPopupFilter.createDateFilter();
+	
+	// set popup template form
+	datePicker.setRendererForm(forms.customDatePopupFilter);
+	
+	// show the picker
+	datePicker.showPopUp(onRequiredShippedDatesPicked, elements[event.getElementName()]);
+```
+
+You can learn more on custom templates in the dedicated [wiki](https://github.com/Servoy/svyPopupFilter/wiki/Custom-Templates) section.
+

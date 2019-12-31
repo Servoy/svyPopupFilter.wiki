@@ -37,7 +37,7 @@ You should add into your form the following elements:
 * A clickable element used to show the filters picker when clicked (e.g. a clickable icon)
 * (Optional) a textbox to enhance the toolbar filter with a free search.
 
-![Form Setup](https://content.screencast.com/users/paronne/folders/Jing/media/3ed5a624-4261-4617-8d34-629cbcb02ae5/2019-11-21_1147.png)
+![Form Setup](https://content.screencast.com/users/paronne/folders/Jing/media/fb4a4339-aabb-4f1a-8769-54c3e262e44d/2019-12-31_1040.png)
 
 ### Grid Setup
 

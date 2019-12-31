@@ -18,6 +18,7 @@
   - [onSearchCommand](#onsearchcommand)
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
+* [Stand-alone Filter Pickers](#stand-alone-filter-pickers)
 
 The svyPopupFilter module provides UX patterns for table filters and other generic filter lookups.
 It can be used in combination with the latest NG Data Grid component providing built-in filter capabilities.
@@ -288,3 +289,7 @@ function onToolbarFilterCreate(column) {
     return scopes.svyPopupFilter.createSelectFilter('displayvalue', viewFsLookup);
 }
 ```
+
+# Stand-alone Filter Pickers
+
+The popup filters in use by the filter toolbar can also be used as stand-alone simple filters and pickers. The scope svyPopupFilter provides UX patterns with a variety of PopUp/Dialog pickers such as dates range picker, number range picker and multi-select picker. Learn more in the dedicated [wiki](https://github.com/Servoy/svyPopupFilter/wiki/Simple-Filter-Pickers) section.

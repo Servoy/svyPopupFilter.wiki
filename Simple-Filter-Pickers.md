@@ -1,0 +1,110 @@
+The popup filters in use by the filter toolbar can also be used as stand-alone simple filters and pickers. 
+The scope _svyPopupFilter_ provides UX patterns with a variety of PopUp/Dialog pickers such as _dates range_ picker, _number range_  picker and _multi-select_ picker. 
+
+The module provides out-of-the-box implementation templates for the PopUp/Dialog pickers, but is also extensible to allow for other UI types and templates.
+
+The simple filters are meant to be used as pickers for filtering whether the toolbar filter is not a viable approach; while the toolbar filter is great used in conjunction with the NG Grid, there can be several scenario where an NG Grid cannot be used to configure your filters toolbar; you would still like to use advanced filtering pattern, a common use case is to filter data in charts or in other grid types then the NG Grid.
+Other possible use cases for the simple filters are stand-alone pickers to be used in the logic of your form (.e.g pick arrival and return date of a route).
+
+## Available Templates
+
+### Date Range
+
+Pick a range of dates between, before or after the selected date/s; it returns respectively the selected value/s as:
+* [dateFrom, dateTo]
+* [beforeDate]
+* [afterDate]
+
+![Date Range](https://content.screencast.com/users/paronne/folders/Jing/media/8b5a301a-4e61-4275-9dce-bb293a95333b/2019-12-31_1252.png)
+
+### Number Range
+
+Pick a range of Number between, smaller or greater than the selected value/s; it returns respectively the selected value/s as:
+* [minValue, maxValue]
+* [maxValue]
+* [minValue]
+
+![Number Range](https://content.screencast.com/users/paronne/folders/Jing/media/5e40ff5b-3bdf-4224-ad94-9874b648989b/2019-12-31_1301.png)
+
+### Tokens
+
+Pick a list of free-text tokens; the entered tokens are returned as an array of String values,
+
+![Tokens](https://content.screencast.com/users/paronne/folders/Jing/media/233df1d5-d554-48da-8e76-de6754b090a6/2019-12-31_1300.png)
+
+### Multi Select
+
+Pick a list of multiple options; the selected values are returned as an array.
+The Multi Select picker is based on the [svyLookup](https://github.com/Servoy/svyLookup/wiki) module.
+
+![Multi Select](https://content.screencast.com/users/paronne/folders/Jing/media/8cfecec0-152a-4af6-92d1-0dbed937b5c3/2019-12-31_1300.png)
+
+## Quick Start
+
+It takes just a few lines of code to configure and show a stand-alone filter picker. The selected values and operator can be handled in a callback. There are 4 types of filter picker: DateFilter, NumberFilter, TokenFilter and SelectFilter.
+
+#### Show Filter Picker
+
+```
+	// create the popup filter
+	var datePicker = scopes.svyPopupFilter.createDateFilter();
+	
+	// set popup template form
+	datePicker.setRendererForm(forms.customDatePopupFilter);
+	
+	// set selected values
+	datePicker.setValues([foundset.shippeddate, foundset.requireddate]);
+	
+	// show the picker
+	datePicker.showPopUp(onPickerSelect, elements.shippeddate);
+```
+
+#### Handle selection in callback
+
+The selected values and the selected operator are returned in the selection callback respectively as an Array and as a String which is one of scopes.svyPopupFilter.OPERATOR enum values.
+
+```
+function onPickerSelect(values, operator, filterPicker) {
+	foundset.shippeddate = values[0];
+	foundset.requireddate = values[1];
+}
+```
+
+### Picker Types
+
+Any filter picker can be shown as a PopUp, Modal and Non-Modal Window; PopUp and Window can be customized to best suit your experience.
+
+Show as Default Popup
+```
+	// show as PopUp
+	filterObj.showPopUp(onSelect, target, width, height);
+```
+
+Show as Custom PopUp
+```
+	// show as custom PopUp
+	var popup = filterObj.createPopup(onSelect);
+	filterObj.showBackdrop(true);
+	filterObj.show();
+```
+
+Show as Default Modal Dialog
+```
+	// show as Modal Dialog
+	filterObj.showModalWindow();
+	var operator = filterObj.getOperator();
+	var values = filterObj.getValues();
+```
+
+Show as Custom Dialog
+```
+	// show as custom non modal dialog
+	var win = filterObj.createWindow(x, y, width, height, JSWindow.DIALOG)
+	win.undecorated = false;
+	win.title = "My Filter Picker"
+	filterObj.showWindow(win, onSelect)
+```
+
+### SelectFilter type
+
+The Select filter type constructor requires a [svyLookup](https://github.com/Servoy/svyLookup/wiki) object and a dataprovider which will be used as [Lookup DataProvider](https://github.com/Servoy/svyLookup/wiki#lookup-dataprovider). Rather than providing a new implementation for a single or multi-select pattern the SelectFilter type wraps the Lookup object in th SvySelectFilter object; 

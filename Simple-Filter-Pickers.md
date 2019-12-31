@@ -70,6 +70,10 @@ function onPickerSelect(values, operator, filterPicker) {
 }
 ```
 
+### SelectFilter type
+
+The Select filter type constructor requires a [svyLookup](https://github.com/Servoy/svyLookup/wiki) object and a dataprovider which will be used as [Lookup DataProvider](https://github.com/Servoy/svyLookup/wiki#lookup-dataprovider). Rather than providing a new implementation for a single or multi-select pattern the SelectFilter type wraps the Lookup object in th SvySelectFilter object; 
+
 ### PopUp/Dialog Types
 
 Any filter picker can be shown as a PopUp, Modal and Non-Modal Window; PopUp and Window can be customized to best suit your experience.
@@ -105,6 +109,38 @@ Show as Custom Dialog
 	filterObj.showWindow(win, onSelect)
 ```
 
+### Default Selection
+
+Is it possible to set and get the filter selection for it's values and operator programmatically; the operator can be one of the values of the scopes.svyPopupFilter.OPERATOR enum; note that some operators may not be applicable for certain filter types. For example the Token filter type support only the operator scopes.svyPopupFilter.OPERATOR.IS_IN.
+
+```
+	// create the popup filter
+	var filterObj = scopes.svyPopupFilter.createDateFilter();
+	
+	// set selected values
+	filterObj.setValues([foundset.shippeddate, foundset.requireddate]);
+
+	// set selected operator
+	filterObj.setOperator(scopes.svyPopupFilter.OPERATOR.BETWEEN);
+
+	// show the picker
+	filterObj.showPopUp(onSelect, elements.shippeddate);
+```
+
+### Persist Filter State
+
+The state of every single filter picker can be persisted into a serializable JSON object and can be restored any moment using the filter object API.
+
+```
+	// persist the filter state
+	var filterState = datePicker.getState();
+	application.setUserProperty('filter-picker-1', JSON.stringify(filterState));
+
+	// restore the filter state
+	var filterState = application.getUserProperty('filter-picker-1');
+	datePicker.restoreState(JSON.parse(filterState));
+```
+
 ### Filter Picker Parameters
 
 Optionally custom parameters can be added to the filter picker object; custom parameters can be retrieved in the selection callback from the filter argument. Note that custom parameters do not have any effect to the picker itself, are simply used to pass additional information to the selection callback.
@@ -131,7 +167,3 @@ function onSelect(values, operator, filter) {
 	foundset[param.dateToDataProvider] = values[1];
 }
 ```
-
-### SelectFilter type
-
-The Select filter type constructor requires a [svyLookup](https://github.com/Servoy/svyLookup/wiki) object and a dataprovider which will be used as [Lookup DataProvider](https://github.com/Servoy/svyLookup/wiki#lookup-dataprovider). Rather than providing a new implementation for a single or multi-select pattern the SelectFilter type wraps the Lookup object in th SvySelectFilter object; 

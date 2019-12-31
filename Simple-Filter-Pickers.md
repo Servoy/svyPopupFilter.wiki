@@ -70,7 +70,7 @@ function onPickerSelect(values, operator, filterPicker) {
 }
 ```
 
-### Picker Types
+### PopUp/Dialog Types
 
 Any filter picker can be shown as a PopUp, Modal and Non-Modal Window; PopUp and Window can be customized to best suit your experience.
 

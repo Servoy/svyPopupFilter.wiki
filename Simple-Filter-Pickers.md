@@ -105,6 +105,33 @@ Show as Custom Dialog
 	filterObj.showWindow(win, onSelect)
 ```
 
+### Filter Picker Parameters
+
+Optionally custom parameters can be added to the filter picker object; custom parameters can be retrieved in the selection callback from the filter argument. Note that custom parameters do not have any effect to the picker itself, are simply used to pass additional information to the selection callback.
+
+```
+	// create the popup filter
+	var filterObj = scopes.svyPopupFilter.createDateFilter();
+	
+	// set selected values
+	filterObj.setValues([foundset.shippeddate, foundset.requireddate]);
+
+	// custom param, define to which dataprovider the picked result should be assigned to
+	filterObj.addParam({dateFromDataProvider: "shippeddate", dateToDataProvider: "requireddate"});
+	
+	// show the picker
+	filterObj.showPopUp(onSelect, elements.shippeddate);
+
+function onSelect(values, operator, filter) {
+	// get the custom param
+	var param = filter.getParams()[0];
+	
+	// retrieve from the custom param the dataproviders the result should be assigned to
+	foundset[param.dateFromDataProvider] = values[0];
+	foundset[param.dateToDataProvider] = values[1];
+}
+```
+
 ### SelectFilter type
 
 The Select filter type constructor requires a [svyLookup](https://github.com/Servoy/svyLookup/wiki) object and a dataprovider which will be used as [Lookup DataProvider](https://github.com/Servoy/svyLookup/wiki#lookup-dataprovider). Rather than providing a new implementation for a single or multi-select pattern the SelectFilter type wraps the Lookup object in th SvySelectFilter object; 

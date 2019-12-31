@@ -179,7 +179,7 @@ The template to be used by filter object can be set with the method _setRenderer
 	datePicker.setRendererForm(forms.customDatePopupFilter);
 	
 	// show the picker
-	datePicker.showPopUp(onRequiredShippedDatesPicked, elements[event.getElementName()]);
+	datePicker.showPopUp(onSelect, elements[event.getElementName()]);
 ```
 
 You can learn more on custom templates in the dedicated [wiki](https://github.com/Servoy/svyPopupFilter/wiki/Custom-Templates) section.

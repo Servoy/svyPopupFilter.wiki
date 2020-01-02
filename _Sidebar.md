@@ -6,5 +6,5 @@
 
 [**API Documentation**](https://github.com/Servoy/svyPopupFilter/wiki/API-Documentation)
 
- - [API Doc svyToolbarFilter](https://github.com/Servoy/svyPopupFilter/wiki/API-Documentation)
- - [API Doc svyPopupFilter](https://github.com/Servoy/svyPopupFilter/wiki/API-Doc-svyPopupFilter)
+ - [API svyToolbarFilter](https://github.com/Servoy/svyPopupFilter/wiki/API-svyToolbarFilter)
+ - [API svyPopupFilter](https://github.com/Servoy/svyPopupFilter/wiki/API-svyPopupFilter)

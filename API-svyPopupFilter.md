@@ -35,9 +35,7 @@
     * [.addParam(param)](#AbstractPopupFilter+addParam)
     * [.clearParams()](#AbstractPopupFilter+clearParams)
     * [.createPopUp(callback)](#AbstractPopupFilter+createPopUp) ⇒ <code>plugins.window.FormPopup</code>
-        * [~runtimeForm](#AbstractPopupFilter+createPopUp..runtimeForm) : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
     * [.createWindow([x], [y], [width], [height], [jsWindowType])](#AbstractPopupFilter+createWindow) ⇒ <code>JSWindow</code>
-        * [~runtimeForm](#AbstractPopupFilter+createWindow..runtimeForm) : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
     * [.getDataProvider()](#AbstractPopupFilter+getDataProvider) ⇒ <code>String</code>
     * [.getID()](#AbstractPopupFilter+getID) ⇒ <code>String</code>
     * [.getOperator()](#AbstractPopupFilter+getOperator) ⇒ <code>String</code>
@@ -52,9 +50,7 @@
     * [.setValues(values)](#AbstractPopupFilter+setValues)
     * [.showModalWindow([callback], [x], [y], [width], [height])](#AbstractPopupFilter+showModalWindow) ⇒ <code>Array.&lt;JSRecord&gt;</code> \| <code>Array.&lt;(String\|Date\|Number)&gt;</code>
     * [.showPopUp(callback, target, [width], [height])](#AbstractPopupFilter+showPopUp)
-        * [~runtimeForm](#AbstractPopupFilter+showPopUp..runtimeForm) : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
     * [.showWindow(win, [callback])](#AbstractPopupFilter+showWindow) ⇒ <code>[ &#x27;Array&#x27; ].&lt;(String\|Date\|Number)&gt;</code>
-        * [~runtimeForm](#AbstractPopupFilter+showWindow..runtimeForm) : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
 
 
 * * *
@@ -96,13 +92,6 @@ Creates and returns the popupFilter
 
 * * *
 
-<a name="AbstractPopupFilter+createPopUp..runtimeForm"></a>
-
-#### createPopUp~runtimeForm : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
-
-
-* * *
-
 <a name="AbstractPopupFilter+createWindow"></a>
 
 ### abstractPopupFilter.createWindow([x], [y], [width], [height], [jsWindowType]) ⇒ <code>JSWindow</code>
@@ -116,13 +105,6 @@ Creates and returns the popupFilter
 | [width] | <code>Number</code> | The width of the pop-up. Optional. Default is component width |
 | [height] | <code>Number</code> | The height of the pop-up. Optional. Default is form height. |
 | [jsWindowType] | <code>Number</code> | Type of window; should be an option of JSWindow, Default JSWindow.MODAL_DIALOG |
-
-
-* * *
-
-<a name="AbstractPopupFilter+createWindow..runtimeForm"></a>
-
-#### createWindow~runtimeForm : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
 
 
 * * *
@@ -285,13 +267,6 @@ Shows the popupFilter
 
 * * *
 
-<a name="AbstractPopupFilter+showPopUp..runtimeForm"></a>
-
-#### showPopUp~runtimeForm : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
-
-
-* * *
-
 <a name="AbstractPopupFilter+showWindow"></a>
 
 ### abstractPopupFilter.showWindow(win, [callback]) ⇒ <code>[ &#x27;Array&#x27; ].&lt;(String\|Date\|Number)&gt;</code>
@@ -304,13 +279,6 @@ Shows the popupFilter in a Window
 | --- | --- | --- |
 | win | <code>JSWindow</code> | the JSWindow object to show |
 | [callback] | <code>function</code> | The function that will be called when a selection is made; the callback returns the following arguments: {Array<JSRecord>} record, {Array<String|Date|Number>} popupFilterValue , {AbstractPopupFilter} popupFilter |
-
-
-* * *
-
-<a name="AbstractPopupFilter+showWindow..runtimeForm"></a>
-
-#### showWindow~runtimeForm : [<code>[ &#x27;RuntimeForm&#x27; ].&lt;AbstractPopupFilter&gt;</code>](#AbstractPopupFilter)
 
 
 * * *

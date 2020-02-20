@@ -148,10 +148,11 @@ The toolbar state can be persisted into a serializable JSON object and can be re
 	application.setUserProperty(key, JSON.stringify(filtersState));
 
 
+
 	// restore the filter state
-	var filtersState = application.getUserProperty(key)
-	// get the filter state as a JSON
 	var key = controller.getName() + "." + elements.table.getName();
+	// get the filter state as a JSON
+	var filtersState = application.getUserProperty(key);
 	toolbarFilter.restoreToolbarFiltersState(JSON.parse(filtersState));
 ```
 

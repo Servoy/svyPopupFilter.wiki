@@ -185,7 +185,7 @@ This event is triggered any time a filter is applied; a common use case is to up
 
 ```
 	// register for the onFilterApplyEvent
-	toolbarFilter.setOnFilterApplyEvent(onFilterApplyEvent);
+	toolbarFilter.setOnFilterApplyCallback(onFilterApplyEvent);
 
 function onFilterApplyEvent(values, operator, filter) {
 	// persist the filter state
@@ -202,7 +202,7 @@ This event is triggered any time a filter is removed from the active filters; a 
 
 ```
 	// register for the onFilterRemovedEvent
-	toolbarFilter.setOnFilterRemovedEvent(onFilterRemovedEvent);
+	toolbarFilter.setOnFilterRemovedCallback(onFilterRemovedEvent);
 
 function onFilterRemovedEvent() {
 	// persist the filter state

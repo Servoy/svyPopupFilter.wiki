@@ -11,6 +11,7 @@
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
+  - [Default Operator](#default-operator-new) **NEW**
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)
@@ -174,6 +175,26 @@ function onActionApply(text) {
 	toolbarFilter.search();
 }
 
+```
+
+### Default Operator **NEW**
+
+Available since v1.1.0
+
+Is possible to change the default operator used by the filters using the global setting _setPopupDefaultOperator_.
+Each filter type can make use of a different set of operators; user enum scopes.svyPopupFilter.OPERATOR for available options.
+Specifically
+
+* TOKEN: IS_IN(DEFAULT), LIKE, LIKE_CONTAINS
+* NUMBER: EQUALS(DEFAULT), BETWEEN, GREATER_EQUAL, GREATER_THEN, SMALLER_EQUAL, SMALLER_THEN
+* DATE: BETWEEN(DEFAULT), GREATER_EQUAL, SMALLER_EQUAL, EQUALS
+* SELECT: IS_IN(DEFAULT)
+
+The TOKEN filter type used to search on TEXT fields by default will search for an exact match using the IS_IN clause. Is possible to change such behavior into a LIKE for SEARCH_WORD% or %SEARCH_WORD% by changing the default operator to LIKE or LIKE_CONTAINS.
+
+```
+// change default operator for TEXT token filters.
+scopes.svyToolbarFilter.setPopupDefaultOperator(scopes.svyToolbarFilter.FILTER_TYPES.TOKEN, scopes.svyPopupFilter.OPERATOR.LIKE);
 ```
 
 # Events

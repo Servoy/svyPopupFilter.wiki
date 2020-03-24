@@ -11,7 +11,7 @@
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
-  - [Default Operator](#default-operator-new) **NEW**
+  - [Default Operator](#*new-default-operator) **NEW**
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)
@@ -177,7 +177,7 @@ function onActionApply(text) {
 
 ```
 
-### Default Operator **NEW**
+### ***NEW** Default Operator
 
 Available since v1.1.0
 

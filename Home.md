@@ -87,6 +87,28 @@ function onActionSearch(event) {
 }
 ```
 
+### disable default NG Grid filters
+
+Making use of the Advanced Toolbar Filters, the default filters of the NG Grid are redundant; you can therefore decide to disable the filters of the NG Grid and let the user use exclusively the toolbar filters.
+
+You can disable the default filters of the NG grid by adding this option to each column in the columns's columnDef property : ```menuTabs: ['generalMenuTab']```
+
+Also suppress the filter tool panel on the side by setting ```suppressColumnFilter = true``` in the toolPanelConfig of the grid.
+
+Note you may wish apply this settings globally to all your NG Grids of your solution; you can do so by using the Servoy NG Grid Services ( you can download them from the NG Services section of the Web Package Manager )
+At the onSolutionOpen you can use the nggridservices to apply a default config to all grids.
+
+```
+// set up tool panel options 
+var toolPanelOptions = plugins.ngDataGrid.createToolPanelConfig(); 
+toolPanelOptions.suppressColumnFilter = true; 
+plugins.ngDataGrid.toolPanelConfig = toolPanelOptions;
+ 
+// set up default column properties
+plugins.ngDataGrid.columnOptions = { menuTabs: ['generalMenuTab'] }
+```
+
+
 # Free Search
 
 As described in the [Quick Start](#quick-start), the filter toolbar can be combined with a free input search.

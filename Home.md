@@ -95,7 +95,8 @@ You can disable the default filters of the NG grid by adding this option to each
 
 Also suppress the filter tool panel on the side by setting ```suppressColumnFilter = true``` in the toolPanelConfig of the grid.
 
-Note you may wish apply this settings globally to all your NG Grids of your solution; you can do so by using the Servoy NG Grid Services ( you can download them from the NG Services section of the Web Package Manager )
+The steps above will be tedious to be applied for all grids and all columns of your grid.
+You can instead apply these settings globally to all the NG Grids of your active solution; you can do so by using the Servoy NG Grid Services ( you can download them from the NG Services section of the Web Package Manager ).
 At the onSolutionOpen you can use the nggridservices to apply a default config to all grids.
 
 ```
@@ -107,7 +108,6 @@ plugins.ngDataGrid.toolPanelConfig = toolPanelOptions;
 // set up default column properties
 plugins.ngDataGrid.columnOptions = { menuTabs: ['generalMenuTab'] }
 ```
-
 
 # Free Search
 

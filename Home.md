@@ -11,7 +11,7 @@
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
-  - [Default Operator](#*new-default-operator) **NEW**
+  - [Default Operator](#new-default-operator) **NEW**
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)

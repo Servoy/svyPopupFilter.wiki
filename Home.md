@@ -12,6 +12,7 @@
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
   - [Default Operator](#new-default-operator) **NEW**
+  - [Use only visible columns](#use-only-visible-columns) **NEW**
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)
@@ -98,6 +99,7 @@ In case you want to show the columnsMenuTab in the column menu you can set the m
 You can suppress the filter tool panel on the side by setting ```suppressColumnFilter = true``` in the toolPanelConfig of the grid.
 
 **Disable default NG Grid filters globally**
+
 The steps above will be tedious to be applied for all grids and all columns of your grid.
 You can instead apply these settings globally to all the NG Grids of your active solution; you can do so by using the Servoy NG Grid Services ( you can download them from the NG Services section of the Web Package Manager ).
 At the onSolutionOpen you can use the nggridservices to apply a default config to all grids.
@@ -222,6 +224,20 @@ The TOKEN filter type used to search on TEXT fields by default will search for a
 ```
 // change default operator for TEXT token filters.
 scopes.svyToolbarFilter.setPopupDefaultOperator(scopes.svyToolbarFilter.FILTER_TYPES.TOKEN, scopes.svyPopupFilter.OPERATOR.LIKE);
+```
+
+### ***New** Use only visible columns
+
+Available since v1.1.0
+
+With the NG Grid either you either the user can configure the visible columns to be viewed in the grid. By default the toolbar filter will allow the user to search across columns despite if the column is visible or not for the user.
+You can instruct the toolbar filter to pick the visible columns for filtering by _setConfigUseNonVisibleColumns(false)_.
+
+NOTE: this option will affect only the filter picking list; will not discard existing filters in case the visibility of a column is toggled to false.
+
+```
+// when set to false allow the user to pick only visible columns in the toolbar filter
+scopes.svyToolbarFilter.setConfigUseNonVisibleColumns(false);
 ```
 
 # Events

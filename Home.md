@@ -285,13 +285,13 @@ See the section [Custom Templates](https://github.com/Servoy/svyPopupFilter/wiki
 
 ```
 // TEXT filterType
-scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPE.TEXT, forms.svyTokenPopupFilter);
+scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.TOKEN, forms.svyTokenPopupFilter);
 // NUMBER filterType
-scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPE.NUMBER, forms.svyNumberPopupFilter);
+scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.NUMBER, forms.svyNumberPopupFilter);
 // DATE filterType
-scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPE.DATE, forms.svyDatePopupFilter);
+scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.DATE, forms.svyDatePopupFilter);
 // MULTI-SELECT filterType
-scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPE.SELECT, forms.svySelectPopupFilter);
+scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.SELECT, forms.svySelectPopupFilter);
 ```
 
 # Custom Filters

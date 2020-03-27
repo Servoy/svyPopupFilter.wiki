@@ -226,7 +226,7 @@ The TOKEN filter type used to search on TEXT fields by default will search for a
 scopes.svyToolbarFilter.setPopupDefaultOperator(scopes.svyToolbarFilter.FILTER_TYPES.TOKEN, scopes.svyPopupFilter.OPERATOR.LIKE);
 ```
 
-### ***New** Use only visible columns
+### ***NEW** Use only visible columns
 
 Available since v1.1.0
 

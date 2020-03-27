@@ -12,7 +12,7 @@
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
   - [Default Operator](#new-default-operator) **NEW**
-  - [Use only visible columns](#use-only-visible-columns) **NEW**
+  - [Use only visible columns](#new-use-only-visible-columns) **NEW**
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)

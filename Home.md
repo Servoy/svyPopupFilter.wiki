@@ -234,6 +234,7 @@ With the NG Grid either you either the user can configure the visible columns to
 You can instruct the toolbar filter to pick the visible columns for filtering by _setConfigUseNonVisibleColumns(false)_.
 
 NOTE: this option will affect only the filter picking list; will not discard existing filters in case the visibility of a column is toggled to false.
+NOTE: the Free Search always search across the visible columns set at design time, does not include or ignore columns when visibility is changed at runtime
 
 ```
 // when set to false allow the user to pick only visible columns in the toolbar filter

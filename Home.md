@@ -279,6 +279,23 @@ function onFilterRemovedEvent() {
 }
 
 ```
+:exclamation: NOTE: in the samples above the filter state is stored as browser cookie using the application.setUserProperty; as best practice is recommended to store the state somewhere else (e.g. physical table), where it can be accessed from any device and not be limited to the browser cache. You may consider using the [svyProperties API](https://github.com/Servoy/svySecurity/wiki/svyProperties).
+
+```
+function onFilterApplyEvent(values, operator, filter) {
+	// persist the filter state in table using svyProperties
+	var filtersState = toolbarFilter.getToolbarFiltersState();
+	var key = controller.getName() + "." + elements.table.getName();
+        scopes.svyProperties.setUserProperty(key, 'filter-state', JSON.stringify(filtersState));
+}
+
+function onFilterRemovedEvent() {
+	// persist the filter state in table using svyProperties
+	var filtersState = toolbarFilter.getToolbarFiltersState();
+	var key = controller.getName() + "." + elements.table.getName();
+        scopes.svyProperties.setUserProperty(key, 'filter-state', JSON.stringify(filtersState));
+}
+```
 
 # Custom Search
 

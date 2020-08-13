@@ -8,7 +8,7 @@
 * [Free Search](#free-search)
   - [Free Search Usage](#free-search-usage)
   - [Free Search Custom Configuration](#free-search-custom-configuration)
-* [Calculation & Cross DB](#calculation-&-cross-db)
+* [Calculation & Cross DB](#calculation--cross-db)
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)

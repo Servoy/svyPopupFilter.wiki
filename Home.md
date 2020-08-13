@@ -170,7 +170,7 @@ Is also possible to customize the behavior of any searchProvider tied to a grid 
 
 # Calculation & Cross DB
 
-As mentioned above in the [Grid Setup](##grid-setup) the toolbar filter can be enabled for any existing column in datasource or related datasource.
+As mentioned above in the [Grid Setup](#grid-setup) the toolbar filter can be enabled for any existing column in datasource or related datasource.
 The column must be a queryable column for the datasource; the filter cannot query a non stored calculation, an aggregation or a related dataprovider using a cross database relation.
 
 # Persist Toolbar State

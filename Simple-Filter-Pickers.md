@@ -39,6 +39,12 @@ The Multi Select picker is based on the [svyLookup](https://github.com/Servoy/sv
 
 ![Multi Select](https://content.screencast.com/users/paronne/folders/Jing/media/8cfecec0-152a-4af6-92d1-0dbed937b5c3/2019-12-31_1300.png)
 
+### Check
+
+Pick an option between "Yes" and "No"; the selected value is returned as 1 or 0.
+
+![Check] (https://content.screencast.com/users/paronne/folders/Capture/media/82959b11-8c16-4701-bf8a-38989cba1b4a/LWR_Recording.png)
+
 ## Quick Start
 
 It takes just a few lines of code to configure and show a stand-alone filter picker. The selected values and operator can be handled in a callback. There are 4 types of filter picker: DateFilter, NumberFilter, TokenFilter and SelectFilter.

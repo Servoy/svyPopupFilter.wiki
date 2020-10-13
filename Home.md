@@ -12,8 +12,9 @@
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
-  - [Default Operator](#new-default-operator) **NEW**
-  - [Use only visible columns](#new-use-only-visible-columns) **NEW**
+  - [Default Operator](#default-operator)
+  - [Use only visible columns](#use-only-visible-columns)
+  - [Date display format](#new-date-display-format) **NEW**
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)
@@ -213,7 +214,7 @@ function onActionApply(text) {
 
 ```
 
-### ***NEW** Default Operator
+### Default Operator
 
 Available since v1.1.0
 
@@ -235,7 +236,7 @@ The TOKEN filter type used to search on TEXT fields by default will search for a
 scopes.svyToolbarFilter.setPopupDefaultOperator(scopes.svyToolbarFilter.FILTER_TYPES.TOKEN, scopes.svyPopupFilter.OPERATOR.LIKE);
 ```
 
-### ***NEW** Use only visible columns
+### Use only visible columns
 
 Available since v1.1.0
 

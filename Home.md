@@ -222,9 +222,11 @@ Each filter type can make use of a different set of operators; user enum scopes.
 Specifically
 
 * TOKEN: IS_IN(DEFAULT), LIKE, LIKE_CONTAINS
+* INTEGER: EQUALS(DEFAULT), BETWEEN, GREATER_EQUAL, GREATER_THEN, SMALLER_EQUAL, SMALLER_THEN
 * NUMBER: EQUALS(DEFAULT), BETWEEN, GREATER_EQUAL, GREATER_THEN, SMALLER_EQUAL, SMALLER_THEN
 * DATE: BETWEEN(DEFAULT), GREATER_EQUAL, SMALLER_EQUAL, EQUALS
 * SELECT: IS_IN(DEFAULT)
+* CHECK : EQUALS
 
 The TOKEN filter type used to search on TEXT fields by default will search for an exact match using the IS_IN clause. Is possible to change such behavior into a LIKE for SEARCH_WORD% or %SEARCH_WORD% by changing the default operator to LIKE or LIKE_CONTAINS.
 
@@ -247,6 +249,19 @@ NOTE: the Free Search always search across the visible columns set at design tim
 ```
 // when set to false allow the user to pick only visible columns in the toolbar filter
 scopes.svyToolbarFilter.setConfigUseNonVisibleColumns(false);
+```
+
+### ***NEW** Date display format
+
+Available since v1.2.0
+
+Is possible to change the default display format for Dates using the global setting _setConfigDateDisplayFormat_.
+The display format affects how dates are displayed in the filter toolbar.
+Default value: 'dd-MM-yyyy'
+
+```
+// Sets global display date format to be used
+scopes.svyToolbarFilter.setConfigDateDisplayFormat("dd/MM/yyyy");
 ```
 
 # Events

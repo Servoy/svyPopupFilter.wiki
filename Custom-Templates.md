@@ -3,12 +3,16 @@
 If you want to create your own templates used for any of the filter types (DATE, NUMBER, TEXT as tokens or TEXT as select list), you can do that by inheriting from one of the base forms provided. The module features a number of base forms in this hierarchy:
 
 **AbstractPopupFilter**
+* AbstractIntegerPopupFilter
+  * svyIntegerPopupFilter
 * AbstractNumberPopupFilter
   * svyNumberPopupFilter
 * AbstractDatePopupFilter
   * svyDatePopupFilter
 * AbstractTokenPopupFilter
   * svyTokenPopupFilter
+* AbstractCheckPopupFilter
+  * svyCheckPopupFilter
 
 **AbstractLookupMulti (svyLookup)**
 * svySelectPopupFilter

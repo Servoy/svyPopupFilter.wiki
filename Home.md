@@ -46,7 +46,15 @@ You should add into your form the following elements:
 
 ### Grid Setup
 
-The available filters in toolbar depends on the configuration of the columns in the Data Grid. Every visible column in grid having a dataprovider and the property _filterType_ set to TEXT, DATE or NUMBER will be available in the filters toolbar. Each filterType will have it's specific UX. If the column has filterType=TEXT and has also a valuelist property, it's filter will a Multi Select list.
+The available filters in toolbar depends on the configuration of the columns in the Data Grid. Every visible column in grid having a dataprovider and the property _filterType_ set to TEXT, DATE, NUMBER or RADIO will be available in the filters toolbar. 
+Each filterType will have it's specific UX. 
+
+* [Token](https://github.com/Servoy/svyPopupFilter/wiki/Simple-Filter-Pickers#tokens) Filter: filterType=TEXT
+* [Integer|Number](https://github.com/Servoy/svyPopupFilter/wiki/Simple-Filter-Pickers#integer-or-number-range) Filter: filterType=NUMBER _is automatically resolved to an Integer or Number filter type depending on the column's dataprovider type_
+* [Date](https://github.com/Servoy/svyPopupFilter/wiki/Simple-Filter-Pickers#date-range) Filter: filterType=DATE
+* [Check](https://github.com/Servoy/svyPopupFilter/wiki/Simple-Filter-Pickers#check) Filter: filterType=RADIO
+* [Multi Select](https://github.com/Servoy/svyPopupFilter/wiki/Simple-Filter-Pickers#multi-select) Filter: when the column has a valuelist.
+
 
 Note: the column dataprovider must be an existing column in the datasource or in a related datasource. Cannot be a calculation or an aggregation.
 

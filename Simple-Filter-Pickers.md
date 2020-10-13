@@ -17,7 +17,7 @@ Pick a range of dates between, before or after the selected date/s; it returns r
 
 ![Date Range](https://content.screencast.com/users/paronne/folders/Jing/media/8b5a301a-4e61-4275-9dce-bb293a95333b/2019-12-31_1252.png)
 
-### Number Range
+### Integer or Number Range
 
 Pick a range of Number between, smaller or greater than the selected value/s; it returns respectively the selected value/s as:
 * [minValue, maxValue]

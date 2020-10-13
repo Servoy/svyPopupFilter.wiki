@@ -327,18 +327,22 @@ function onSearchCommand(query, fs) {
 
 # Custom Templates
 
-The toolbar filter offers a default UI template (Form Renderer) for each filter type (TEXT, NUMBER, DATE, SELECT); you can implement your custom UI template and you can configure the toolbar filter to use your own template.
+The toolbar filter offers a default UI template (Form Renderer) for each filter type (TEXT, INTEGER, NUMBER, DATE, SELECT, CHECK); you can implement your custom UI template and you can configure the toolbar filter to use your own template.
 See the section [Custom Templates](https://github.com/Servoy/svyPopupFilter/wiki/Custom-Templates) to learn how to create custom templates for the toolbar filter.
 
 ```
 // TEXT filterType
 scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.TOKEN, forms.svyTokenPopupFilter);
+// INTEGER filterType
+scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.INTEGER, forms.svyIntegerPopupFilter);
 // NUMBER filterType
 scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.NUMBER, forms.svyNumberPopupFilter);
 // DATE filterType
 scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.DATE, forms.svyDatePopupFilter);
 // MULTI-SELECT filterType
 scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.SELECT, forms.svySelectPopupFilter);
+// CHECK filterType
+scopes.svyToolbarFilter.setPopupRendererForm(scopes.svyToolbarFilter.FILTER_TYPES.CHECK, forms.svyCheckPopupFilter);
 ```
 
 # Custom Filters

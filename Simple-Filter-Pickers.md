@@ -43,7 +43,7 @@ The Multi Select picker is based on the [svyLookup](https://github.com/Servoy/sv
 
 Pick an option between "Yes" and "No"; the selected value is returned as 1 or 0.
 
-![Check] (https://content.screencast.com/users/paronne/folders/Capture/media/82959b11-8c16-4701-bf8a-38989cba1b4a/LWR_Recording.png)
+![Check](https://content.screencast.com/users/paronne/folders/Capture/media/82959b11-8c16-4701-bf8a-38989cba1b4a/LWR_Recording.png)
 
 ## Quick Start
 

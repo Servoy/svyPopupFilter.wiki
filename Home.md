@@ -9,12 +9,15 @@
   - [Free Search Usage](#free-search-usage)
   - [Free Search Custom Configuration](#free-search-custom-configuration)
 * [Calculation & Cross DB](#calculation--cross-db)
+* [Additional Filters](#additional-filters)
+  - [Add Filters](#new-add-filters) **NEW**
+  - [Alter Filters](#new-alter-filters) **NEW**
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
   - [Auto Apply](#auto-apply)
   - [Default Operator](#default-operator)
   - [Use only visible columns](#use-only-visible-columns)
-  - [Date display format](#new-date-display-format) **NEW**
+  - [Date display format](#date-display-format)
 * [Events](#events)
   - [onFilterApplyEvent](#onfilterapplyevent)
   - [onFilterRemovedEvent](#onfilterremovedevent)
@@ -182,7 +185,11 @@ Is also possible to customize the behavior of any searchProvider tied to a grid 
 As mentioned above in the [Grid Setup](#grid-setup) the toolbar filter can be enabled for any existing column in datasource or related datasource.
 The column must be a queryable column for the datasource; the filter cannot query a non stored calculation, an aggregation or a related dataprovider using a cross database relation.
 
-# ***NEW** Additional Filters
+# Additional Filters
+
+Is possible to alter the toolbar filter programmatically, adding or altering filters.
+
+### ***NEW** Additional Filters
 
 Available since v2.0.0
 
@@ -196,7 +203,7 @@ Is possible to add additional filters programmatically using the addFilter API.
 		.setUseInSearch(false);
 ```
 
-# ***NEW** Alter Filters
+### ***NEW** Alter Filters
 
 Available since v2.0.0
 

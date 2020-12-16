@@ -182,6 +182,32 @@ Is also possible to customize the behavior of any searchProvider tied to a grid 
 As mentioned above in the [Grid Setup](#grid-setup) the toolbar filter can be enabled for any existing column in datasource or related datasource.
 The column must be a queryable column for the datasource; the filter cannot query a non stored calculation, an aggregation or a related dataprovider using a cross database relation.
 
+# ***NEW** Additional Filters
+
+Available since v2.0.0
+
+Sometimes the dataprovider to be filter on aren't available in the grid as a column.
+Is possible to add additional filters programmatically using the addFilter API.
+
+```
+	toolbarFilter.addFilter("Postal Code", "shippostalcode", scopes.svyToolbarFilter.FILTER_TYPES.TOKEN)
+	toolbarFilter.addFilter("Employee", "employeeid", scopes.svyToolbarFilter.FILTER_TYPES.SELECT)
+		.setValueList("employess")
+		.setUseInSearch(false);
+```
+
+# ***NEW** Alter Filters
+
+Available since v2.0.0
+
+Since version 2.0.0 is possible to alter the setup of specific filters programmatically; 
+is possible to enable a valuelist for the filter.
+
+```
+	toolbarFilter.getFilter("shipcountry").setValueList("shipCountries");
+	toolbarFilter.getFilter("shipcity").setValueList("shipCities");
+```
+
 # Persist Toolbar State
 
 A common feature request is to store the active filters per user. 

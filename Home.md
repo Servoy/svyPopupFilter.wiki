@@ -382,6 +382,51 @@ function onSearchCommand(query, fs) {
 }
 ```
 
+### ***New** onFilterApplyQueryCondition
+
+Available since v2.0.0
+
+Sets a callback method that is fired whenever a query for a given filter is applied
+This can be used to either modify the filter before the query is createdor to enhance the provided QBSelect yourself
+To prevent the filter from adding criteria to the query as it would normally do, the method being called can return false.
+
+```
+toolbarFilter.setOnFilterApplyQueryCondition(onFilterQueryCondition);
+
+function onFilterQueryCondition(query, dataprovider, operator, values, filter) {
+	switch (dataprovider) {
+		case "orderStatus": 		
+		if (values && values.length) {
+	
+			var or = query.or;
+			
+			// no requireddate set
+			if (values.indexOf("new") > -1) {
+				or.add(query.columns.requireddate.isNull)
+			}
+			
+			// only requireddate is set
+			if (values.indexOf("planned") > -1) {
+				or.add(query.and.add(query.columns.requireddate.not.isNull).add(query.columns.shippeddate.isNull))
+			}
+			
+			// requireddate & shippedate are set
+			if (values.indexOf("completed") > -1) {
+				or.add(query.and.add(query.columns.requireddate.not.isNull).add(query.columns.shippeddate.not.isNull))
+			}
+				
+			query.where.add(or);
+		}
+			
+		return false;
+		break;
+	default:
+		break;
+	}
+	return true;
+}
+```
+
 # Custom Templates
 
 The toolbar filter offers a default UI template (Form Renderer) for each filter type (TEXT, INTEGER, NUMBER, DATE, SELECT, CHECK); you can implement your custom UI template and you can configure the toolbar filter to use your own template.

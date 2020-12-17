@@ -23,7 +23,7 @@
   - [onFilterRemovedEvent](#onfilterremovedevent)
 * [Custom Search](#custom-search)
   - [onSearchCommand](#onsearchcommand)
-  - [onFilterApplyQueryCondition](new-onfilterapplyquerycondition) **NEW**
+  - [onFilterApplyQueryCondition](#new-onfilterapplyquerycondition) **NEW**
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
 * [Stand-alone Filter Pickers](#stand-alone-filter-pickers)

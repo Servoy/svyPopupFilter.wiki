@@ -23,6 +23,7 @@
   - [onFilterRemovedEvent](#onfilterremovedevent)
 * [Custom Search](#custom-search)
   - [onSearchCommand](#onsearchcommand)
+  - [onFilterApplyQueryCondition](new-onfilterapplyquerycondition) **NEW**
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
 * [Stand-alone Filter Pickers](#stand-alone-filter-pickers)
@@ -386,38 +387,65 @@ function onSearchCommand(query, fs) {
 
 Available since v2.0.0
 
+Certain dataproviders, such as calculations & aggregations, cannot be queried; therefore the filter won't be able to generate a query for these columns.
+Using the onFilterApplyQueryCondition event you can add your own criteria to the generated QBSelect on specific filters. You can intercepts the filter query for calculated columns or aggregations and define the query criteria yourself.
+
 Sets a callback method that is fired whenever a query for a given filter is applied
-This can be used to either modify the filter before the query is createdor to enhance the provided QBSelect yourself
+This can be used to either modify the filter before the query is created or to enhance the provided QBSelect yourself
 To prevent the filter from adding criteria to the query as it would normally do, the method being called can return false.
 
 ```
+toolbarFilter.getFilter("orderStatus").setValueList("orderStatuses");
 toolbarFilter.setOnFilterApplyQueryCondition(onFilterQueryCondition);
 
 function onFilterQueryCondition(query, dataprovider, operator, values, filter) {
+	if (!values || !values.length) return true;
+
 	switch (dataprovider) {
-		case "orderStatus": 		
-		if (values && values.length) {
-	
-			var or = query.or;
-			
-			// no requireddate set
-			if (values.indexOf("new") > -1) {
-				or.add(query.columns.requireddate.isNull)
-			}
-			
-			// only requireddate is set
-			if (values.indexOf("planned") > -1) {
-				or.add(query.and.add(query.columns.requireddate.not.isNull).add(query.columns.shippeddate.isNull))
-			}
-			
-			// requireddate & shippedate are set
-			if (values.indexOf("completed") > -1) {
-				or.add(query.and.add(query.columns.requireddate.not.isNull).add(query.columns.shippeddate.not.isNull))
-			}
-				
-			query.where.add(or);
+	case "orderStatus":
+
+		var or = query.or;
+
+		// no requireddate set
+		if (values.indexOf("new") > -1) {
+			or.add(query.columns.requireddate.isNull)
 		}
-			
+
+		// only requireddate is set
+		if (values.indexOf("planned") > -1) {
+			or.add(query.and.add(query.columns.requireddate.not.isNull).add(query.columns.shippeddate.isNull))
+		}
+
+		// requireddate & shippedate are set
+		if (values.indexOf("completed") > -1) {
+			or.add(query.and.add(query.columns.requireddate.not.isNull).add(query.columns.shippeddate.not.isNull))
+		}
+
+		query.where.add(or);
+
+		return false;
+		break;
+	case "order_total":
+		
+		var isin = datasources.db.example_data.orders.createSelect();
+		isin.result.addPk();
+
+		var column = isin.joins.orders_to_order_details.columns.unitprice.multiply(isin.joins.orders_to_order_details.columns.quantity).sum;
+
+		switch (operator) {
+		case "between":
+			isin.groupBy.add(isin.columns.orderid);
+			isin.having.add(column.between(values[0], values[1]));
+			break;
+		default:
+			isin.groupBy.add(isin.columns.orderid);
+			isin.having.add(column[operator](values[0]));
+			break;
+		}
+
+		// filter orderid having order_total within filter values
+		query.where.add(query.columns.orderid.isin(isin));
+
 		return false;
 		break;
 	default:

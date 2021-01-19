@@ -33,9 +33,11 @@ which makes the filter use the given form for the given formType where a filter 
 
 There are probably two use cases to create your own templates:
 
-### 1. Adjust some aspects like translation in the forms provided
+### 1. Adjust some aspects ~~like translation~~ in the forms provided
 
-In this scenario, you are most likely fastest when you inherit any of the forms prefixed with `svy` and modify them to your needs.
+~~In this scenario, you are most likely fastest when you inherit any of the forms prefixed with `svy` and modify them to your needs.~~
+
+Since version 2.0.0 is possible to define translation programmatically using the scopes.svyPopupFilter.LOCALE object. Read more at [Locale](https://github.com/Servoy/svyPopupFilter/wiki#new-locale).
 
 ### 2. Create a filter offering additional functionality
 

@@ -458,6 +458,38 @@ function onFilterQueryCondition(query, dataprovider, operator, values, filter) {
 }
 ```
 
+# ***New** Locale
+
+Available since v2.0.0
+
+The svyPopupFilter module is shipped without a resource project; thefore doesn't come with predefined internationalized keys [i18n](https://wiki.servoy.com/display/DOCS/Internationalization+-+I18N).
+Since version 2.0.0 is possible to set programmatically the localized text for the default filter [templates](#custom-templates).
+Use the LOCALE object from the svyPopupFilter scope to override the default texts.
+
+```
+
+function onSolutionOpen() {
+  // set localized text
+  // filter menu
+  scopes.svyPopupFilter.LOCALE.filterPopupMenu.addFilter = i18n.getI18NMessage("addfilter");
+  // token filter
+  scopes.svyPopupFilter.LOCALE.svyTokenPopupFilter.labelRemoveAll = i18n.getI18NMessage("removeall");
+  // select filter
+  scopes.svyPopupFilter.LOCALE.svySelectPopupFilter.labelDeselectAll = i18n.getI18NMessage("deselectall");
+  // check filter
+  scopes.svyPopupFilter.LOCALE.svyCheckPopupFilter.labelChecked = i18n.getI18NMessage("yes");
+  // number filter
+  scopes.svyPopupFilter.LOCALE.svyNumberPopupFilter.labelEqualTo = i18n.getI18NMessage("equalto");
+  // integer filter
+  scopes.svyPopupFilter.LOCALE.svyIntegerPopupFilter.labelEqualTo = i18n.getI18NMessage("equalto");
+  // date filter
+  scopes.svyPopupFilter.LOCALE.svyDatePopupFilter.labelToday = i18n.getI18NMessage("today");
+  //...
+}
+```
+
+The locale will be applied to the default UI templates as well to custom templates which inherits from it.
+
 # Custom Templates
 
 The toolbar filter offers a default UI template (Form Renderer) for each filter type (TEXT, INTEGER, NUMBER, DATE, SELECT, CHECK); you can implement your custom UI template and you can configure the toolbar filter to use your own template.

@@ -24,7 +24,7 @@
 * [Custom Search](#custom-search)
   - [onSearchCommand](#onsearchcommand)
   - [onFilterApplyQueryCondition](#new-onfilterapplyquerycondition) **NEW**
-* [Locale](#locale) **NEW**
+* [Locale](#new-locale) **NEW**
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
 * [Stand-alone Filter Pickers](#stand-alone-filter-pickers)

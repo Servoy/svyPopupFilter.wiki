@@ -25,6 +25,7 @@
   - [onSearchCommand](#onsearchcommand)
   - [onFilterApplyQueryCondition](#new-onfilterapplyquerycondition) **NEW**
 * [Locale](#new-locale) **NEW**
+* [Icons](#new-icons) **NEW**
 * [Custom Templates](#custom-templates)
 * [Custom Filters](#custom-filters)
 * [Stand-alone Filter Pickers](#stand-alone-filter-pickers)
@@ -490,6 +491,26 @@ function onSolutionOpen() {
 ```
 
 The locale will be applied to the default UI templates as well to custom templates which inherits from it.
+
+# ***New** Icons
+
+Available since v2.0.0
+
+Since version 2.0.0 is possible to set programmatically the icons for the default filter [templates](#custom-templates).
+Use the STYLING object from the svyPopupFilter scope to override the default icons and style.
+Can use as icon any font icon (e.g. FontAwesome).
+
+```
+function onSolutionOpen() {
+	scopes.svyPopupFilter.STYLING.CLOSE_ICON = "fa fa-times"
+	scopes.svyPopupFilter.STYLING.EXCLUDE_ICON = "fas fa-minus-circle"
+	scopes.svyPopupFilter.STYLING.INCLUDE_ICON = "fas fa-check-circle"
+	scopes.svyPopupFilter.STYLING.OPEN_FILTER_ICON = "fas fa-angle-down"
+	scopes.svyPopupFilter.STYLING.REMOVE_FILTER_ICON = "fas fa-trash"
+	scopes.svyPopupFilter.STYLING.REMOVE_ICON = "fas fa-times"
+	scopes.svyPopupFilter.STYLING.MULTI_SELECT_SHOW_TILE_HEADERS = true;
+	scopes.svyPopupFilter.STYLING.MUTLI_SELECT_ICON_COLUMN_WIDTH = '50'
+```
 
 # Custom Templates
 

@@ -15,7 +15,7 @@ Pick a range of dates between, before or after the selected date/s; it returns r
 * [beforeDate]
 * [afterDate]
 
-![Date Range](https://content.screencast.com/users/paronne/folders/Jing/media/8b5a301a-4e61-4275-9dce-bb293a95333b/2019-12-31_1252.png)
+![Date Range](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/filter-date.png)
 
 ### Integer or Number Range
 
@@ -24,26 +24,26 @@ Pick a range of Number between, smaller or greater than the selected value/s; it
 * [maxValue]
 * [minValue]
 
-![Number Range](https://content.screencast.com/users/paronne/folders/Jing/media/5e40ff5b-3bdf-4224-ad94-9874b648989b/2019-12-31_1301.png)
+![Number Range](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/filter-number.png)
 
 ### Tokens
 
 Pick a list of free-text tokens; the entered tokens are returned as an array of String values,
 
-![Tokens](https://content.screencast.com/users/paronne/folders/Jing/media/233df1d5-d554-48da-8e76-de6754b090a6/2019-12-31_1300.png)
+![Tokens](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/filter-token.png)
 
 ### Multi Select
 
 Pick a list of multiple options; the selected values are returned as an array.
 The Multi Select picker is based on the [svyLookup](https://github.com/Servoy/svyLookup/wiki) module.
 
-![Multi Select](https://content.screencast.com/users/paronne/folders/Jing/media/8cfecec0-152a-4af6-92d1-0dbed937b5c3/2019-12-31_1300.png)
+![Multi Select](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/filter-lookup.png)
 
 ### Check
 
 Pick an option between "Yes" and "No"; the selected value is returned as 1 or 0.
 
-![Check](https://content.screencast.com/users/paronne/folders/Capture/media/0badf0f0-1cba-4ba1-b340-dd9b4bdcbebc/LWR_Recording.png)
+![Check](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/filter-radio.png)
 
 ## Quick Start
 

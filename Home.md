@@ -3,26 +3,26 @@
 **Table of Contents**
 
 * [Quick Start](#quick-start)
-  - [Grid Setup](#grid-setup)
-  - [Init Toolbar Object](#init-toolbar-object)
+		- [Grid Setup](#grid-setup)
+		- [Init Toolbar Object](#init-toolbar-object)
 * [Free Search](#free-search)
-  - [Free Search Usage](#free-search-usage)
-  - [Free Search Custom Configuration](#free-search-custom-configuration)
+		- [Free Search Usage](#free-search-usage)
+		- [Free Search Custom Configuration](#free-search-custom-configuration)
 * [Calculation & Cross DB](#calculation--cross-db)
 * [Additional Filters](#additional-filters)
   - [Add Filters](#new-add-filters) **NEW**
   - [Alter Filters](#new-alter-filters) **NEW**
 * [Persist Toolbar State](#persist-toolbar-state)
 * [Properties](#properties)
-  - [Auto Apply](#auto-apply)
-  - [Default Operator](#default-operator)
-  - [Use only visible columns](#use-only-visible-columns)
+		- [Auto Apply](#auto-apply)
+		- [Default Operator](#default-operator)
+		- [Use only visible columns](#use-only-visible-columns)
   - [Date display format](#date-display-format)
 * [Events](#events)
-  - [onFilterApplyEvent](#onfilterapplyevent)
-  - [onFilterRemovedEvent](#onfilterremovedevent)
+		- [onFilterApplyEvent](#onfilterapplyevent)
+		- [onFilterRemovedEvent](#onfilterremovedevent)
 * [Custom Search](#custom-search)
-  - [onSearchCommand](#onsearchcommand)
+		- [onSearchCommand](#onsearchcommand)
   - [onFilterApplyQueryCondition](#new-onfilterapplyquerycondition) **NEW**
 * [Locale](#new-locale) **NEW**
 * [Icons](#new-icons) **NEW**
@@ -37,7 +37,7 @@ This module provides out-of-the-box poup filters and a toolbar implementation, b
 
 ## Example
 
-![Example Toolbar Filter](https://content.screencast.com/users/paronne/folders/Jing/media/87d054f0-f8c2-4c6c-a022-4ef820cb909d/2019-11-21_1137.png)
+![Example Toolbar Filter](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/example-toolbar-filter.png)
 
 # Quick Start
 
@@ -48,7 +48,7 @@ You should add into your form the following elements:
 * A clickable element used to show the filters picker when clicked (e.g. a clickable icon)
 * (Optional) a textbox to enhance the toolbar filter with a free search.
 
-![Form Setup](https://content.screencast.com/users/paronne/folders/Jing/media/fb4a4339-aabb-4f1a-8769-54c3e262e44d/2019-12-31_1040.png)
+![Form Setup](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/form-setup.png)
 
 ### Grid Setup
 
@@ -64,7 +64,7 @@ Each filterType will have it's specific UX depending on the column's settings.
 
 Note: the column dataprovider must be an existing column in the datasource or in a related datasource. Cannot be a calculation or an aggregation.
 
-![Grid Column Setup](https://content.screencast.com/users/paronne/folders/Jing/media/41d4067a-db44-4007-ae3a-3b6f928fd0bc/2019-11-21_1229.png)
+![Grid Column Setup](https://github.com/Servoy/svyPopupFilter/wiki/screenshots/grid-column-setup.png)
 
 ### Init Toolbar Object
 
